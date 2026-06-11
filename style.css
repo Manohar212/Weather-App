@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Bodoni Moda', serif;
+}
+
+body{
+    background: linear-gradient(135deg, #f5f1ed 0%, #faf8f6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #1a1a1a;
+    padding: 20px;
+}
+
+.container{
+    width: 100%;
+    max-width: 450px;
+    background: #fffbf7;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+h1{
+    margin-bottom: 25px;
+    font-size: 32px;
+    color: #2d2d2d;
+    font-weight: 600;
+}
+
+.search-box{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+#city{
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    border: 2px solid #e8dcd3;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1a1a1a;
+    background: #fefdfb;
+    font-family: 'Bodoni Moda', serif;
+    transition: all 0.3s ease;
+}
+
+#city:focus{
+    outline: none;
+    border-color: #d4a574;
+    box-shadow: 0 0 10px rgba(212, 165, 116, 0.2);
+    background: #fffaf5;
+}
+
+button{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #d4a574;
+    color: #faf8f6;
+    font-weight: 600;
+    font-family: 'Bodoni Moda', serif;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+button:hover{
+    background: #c89860;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+}
+
+button:active{
+    transform: translateY(0);
+}
+
+.location-btn{
+    width: 100%;
+    margin-bottom: 20px;
+    background: #d4a574;
+}
+
+.location-btn:hover{
+    background: #c89860;
+}
+
+.weather-card{
+    margin-top: 25px;
+    background: #f9f5f1;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e8dcd3;
+}
+
+.weather-card h2{
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #1a1a1a;
+}
+
+#temperature{
+    font-size: 48px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #2d2d2d;
+}
+
+#condition{
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    color: #4a4a4a;
+}
+
+#humidity{
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #3a3a3a;
+}
+
+#wind{
+    font-size: 16px;
+    color: #3a3a3a;
+}
+
+#cityName{
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+@media (max-width: 600px){
+    body{
+        padding: 15px;
+    }
+
+    .container{
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    h1{
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .search-box{
+        gap: 8px;
+    }
+
+    #city{
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    button{
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .weather-card{
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .weather-card h2{
+        font-size: 22px;
+    }
+
+    #temperature{
+        font-size: 40px;
+    }
+
+    #condition{
+        font-size: 18px;
+    }
+
+    #humidity,
+    #wind{
+        font-size: 15px;
+    }
+
+    #cityName{
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px){
+    .container{
+        padding: 15px 12px;
+    }
+
+    h1{
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+
+    .search-box{
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #city{
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    button{
+        width: 100%;
+        padding: 10px 15px;
+    }
+
+    .weather-card{
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    .weather-card h2{
+        font-size: 20px;
+    }
+
+    #temperature{
+        font-size: 36px;
+    }
+
+    #condition{
+        font-size: 16px;
+    }
+
+    #humidity,
+    #wind{
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    #cityName{
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+}
