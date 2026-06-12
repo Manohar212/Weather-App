@@ -71,6 +71,34 @@ function updateWeatherDisplay(city, temp, condition, humidity, wind) {
     document.getElementById("condition").innerText = condition;
     document.getElementById("humidity").innerText = `💧 Humidity: ${humidity}%`;
     document.getElementById("wind").innerText = `💨 Wind Speed: ${wind} km/h`;
+
+    setWeatherTheme(condition);
+}
+
+function setWeatherTheme(condition){
+
+    document.body.className = "";
+
+    condition = condition.toLowerCase();
+
+    if(condition.includes("clear")){
+        document.body.classList.add("clear");
+    }
+    else if(condition.includes("cloud")){
+        document.body.classList.add("cloudy");
+    }
+    else if(condition.includes("rain") || condition.includes("drizzle")){
+        document.body.classList.add("rainy");
+    }
+    else if(condition.includes("snow")){
+        document.body.classList.add("snow");
+    }
+    else if(condition.includes("thunder")){
+        document.body.classList.add("thunder");
+    }
+    else if(condition.includes("fog")){
+        document.body.classList.add("fog");
+    }
 }
 
 function showError() {

@@ -1,5 +1,65 @@
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&display=swap');
 
+@keyframes floatingClouds {
+    0%, 100% {
+        transform: translateX(-50px) translateY(20px);
+        opacity: 0.15;
+    }
+    50% {
+        transform: translateX(50px) translateY(-30px);
+        opacity: 0.25;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background: linear-gradient(135deg, #f0e8e0 0%, #f9f5f0 100%);
+    }
+    25% {
+        background: linear-gradient(135deg, #f9f5f0 0%, #ede5dd 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #f5f0ea 0%, #f0e8e0 100%);
+    }
+    75% {
+        background: linear-gradient(135deg, #ede5dd 0%, #f9f5f0 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #f0e8e0 0%, #f9f5f0 100%);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(212, 165, 116, 0.1);
+    }
+    50% {
+        box-shadow: 0 20px 60px rgba(212, 165, 116, 0.25);
+    }
+}
+
 *{
     margin: 0;
     padding: 0;
@@ -9,12 +69,45 @@
 
 body{
     background: linear-gradient(135deg, #f5f1ed 0%, #faf8f6 100%);
+    animation: gradientShift 8s ease-in-out infinite;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     color: #1a1a1a;
     padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -40%;
+    right: -15%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(180, 140, 90, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatingClouds 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(160, 120, 70, 0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatingClouds 12s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(70px);
 }
 
 .container{
@@ -25,6 +118,9 @@ body{
     border-radius: 20px;
     text-align: center;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    animation: fadeInUp 0.8s ease-out, glow 4s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
 }
 
 h1{
@@ -32,6 +128,7 @@ h1{
     font-size: 32px;
     color: #2d2d2d;
     font-weight: 600;
+    animation: slideInDown 0.8s ease-out;
 }
 
 .search-box{
@@ -39,6 +136,7 @@ h1{
     gap: 10px;
     margin-bottom: 15px;
     flex-wrap: wrap;
+    animation: fadeInUp 1s ease-out 0.2s both;
 }
 
 #city{
@@ -56,9 +154,10 @@ h1{
 
 #city:focus{
     outline: none;
-    border-color: #d4a574;
+    border-color: #fb592b;
     box-shadow: 0 0 10px rgba(212, 165, 116, 0.2);
     background: #fffaf5;
+    transform: translateY(-2px);
 }
 
 button{
@@ -66,7 +165,7 @@ button{
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    background: #d4a574;
+    background: #fb592b;
     color: #faf8f6;
     font-weight: 600;
     font-family: 'Bodoni Moda', serif;
@@ -87,7 +186,8 @@ button:active{
 .location-btn{
     width: 100%;
     margin-bottom: 20px;
-    background: #d4a574;
+    background: #fb592b;
+    animation: fadeInUp 1s ease-out 0.4s both;
 }
 
 .location-btn:hover{
@@ -100,6 +200,7 @@ button:active{
     padding: 25px;
     border-radius: 15px;
     border: 1px solid #e8dcd3;
+    animation: fadeInUp 1s ease-out 0.6s both;
 }
 
 .weather-card h2{
@@ -113,6 +214,7 @@ button:active{
     margin-bottom: 10px;
     font-weight: 600;
     color: #2d2d2d;
+    animation: slideInDown 0.8s ease-out 0.8s both;
 }
 
 #condition{
@@ -120,17 +222,20 @@ button:active{
     margin-bottom: 15px;
     text-transform: capitalize;
     color: #4a4a4a;
+    animation: fadeInUp 0.8s ease-out 1s both;
 }
 
 #humidity{
     font-size: 16px;
     margin-bottom: 10px;
     color: #3a3a3a;
+    animation: fadeInUp 0.8s ease-out 1.1s both;
 }
 
 #wind{
     font-size: 16px;
     color: #3a3a3a;
+    animation: fadeInUp 0.8s ease-out 1.2s both;
 }
 
 #cityName{
@@ -138,11 +243,22 @@ button:active{
     margin-bottom: 15px;
     color: #1a1a1a;
     font-weight: 600;
+    animation: slideInDown 0.8s ease-out 0.7s both;
 }
 
 @media (max-width: 600px){
     body{
         padding: 15px;
+    }
+
+    body::before {
+        width: 450px;
+        height: 450px;
+    }
+
+    body::after {
+        width: 400px;
+        height: 400px;
     }
 
     .container{
@@ -249,4 +365,172 @@ button:active{
         font-size: 18px;
         margin-bottom: 12px;
     }
+}
+
+/* WEATHER THEMES */
+
+body.clear{
+    background: linear-gradient(
+        135deg,
+        #4facfe,
+        #ffe259
+    );
+}
+
+body.cloudy{
+    background: linear-gradient(
+        135deg,
+        #bdc3c7,
+        #e0eafc
+    );
+}
+
+body.rainy{
+    background: linear-gradient(
+        135deg,
+        #2c3e50,
+        #4ca1af
+    );
+}
+
+body.snow{
+    background: linear-gradient(
+        135deg,
+        #dfe9f3,
+        #ffffff
+    );
+}
+
+body.thunder{
+    background: linear-gradient(
+        135deg,
+        #141e30,
+        #243b55
+    );
+}
+
+body.fog{
+    background: linear-gradient(
+        135deg,
+        #cfd9df,
+        #e2ebf0
+    );
+}
+
+/* SUN */
+
+body.clear::before{
+    content:'';
+    position:fixed;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    top:50px;
+    right:50px;
+    background:#ffd700;
+    box-shadow:0 0 100px #ffd700;
+}
+
+/* CLOUDS */
+
+@keyframes cloudMove{
+    from{
+        transform:translateX(-200px);
+    }
+    to{
+        transform:translateX(100vw);
+    }
+}
+
+body.cloudy::before{
+    content:'☁️';
+    position:fixed;
+    font-size:90px;
+    top:100px;
+    left:-100px;
+    animation:cloudMove 30s linear infinite;
+}
+
+/* RAIN */
+
+@keyframes rainFall{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:-100px 400px;
+    }
+}
+
+body.rainy::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(
+        transparent 90%,
+        rgba(255,255,255,.2) 100%
+    );
+    background-size:3px 25px;
+    animation:rainFall .35s linear infinite;
+    pointer-events:none;
+}
+
+/* SNOW */
+
+@keyframes snowFall{
+    from{
+        transform:translateY(-50px);
+    }
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+body.snow::before{
+    content:'❄ ❄ ❄ ❄ ❄ ❄';
+    position:fixed;
+    width:100%;
+    font-size:30px;
+    top:-20px;
+    animation:snowFall 8s linear infinite;
+}
+
+/* THUNDER */
+
+@keyframes flash{
+    0%,95%,100%{
+        opacity:0;
+    }
+    96%,98%{
+        opacity:.5;
+    }
+}
+
+body.thunder::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:white;
+    animation:flash 4s infinite;
+}
+
+/* FOG */
+
+@keyframes fogMove{
+    from{
+        transform:translateX(-100px);
+    }
+    to{
+        transform:translateX(100px);
+    }
+}
+
+body.fog::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    animation:fogMove 6s ease-in-out infinite alternate;
 }
